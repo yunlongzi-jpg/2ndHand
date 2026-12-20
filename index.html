@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6EC">
+<title>清闲置换心愿 · 圣诞自提</title>
+<meta name="description" content="圣诞大甩卖：闲置置换，旧书、玩具、衣物、家具明码标价。北区3-602自提，2026年12月20日（周日）15:00-17:30、19:00-20:00；也可预定送货上门，10元/单。">
+<style>
+:root{
+  --cream:#FFF6EC;
+  --paper:#FFFCF7;
+  --card:#FFFFFF;
+  --ink:#4A352B;
+  --ink-soft:#806A5C;
+  --ink-faint:#A89182;
+  --terra:#C4653E;
+  --terra-deep:#A44F2C;
+  --terra-soft:#F7E3D5;
+  --red:#B23A32;
+  --gold:#D7A64B;
+  --gold-soft:#F7EBD0;
+  --line:#EDDCCB;
+  --shadow:0 14px 36px rgba(134,80,45,.10);
+  --shadow-sm:0 6px 18px rgba(134,80,45,.08);
+  --radius:22px;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(600px 420px at 8% 4%,rgba(247,214,181,.45),transparent 70%),
+    radial-gradient(520px 380px at 92% 22%,rgba(245,205,190,.35),transparent 70%),
+    radial-gradient(600px 500px at 50% 96%,rgba(245,226,199,.4),transparent 70%);
+}
+img{display:block;max-width:100%;object-fit:contain !important}
+.tree-frame img{height:auto;aspect-ratio:auto;background:#FFF8F0}
+.idle-photo{background:#F4E7D9}
+.idle-photo img{height:100%;background:#F4E7D9}
+.party-card img{height:auto;aspect-ratio:auto;background:#FFF8F0}
+.book-photo-grid .party-card img{height:auto}
+.wish-img{height:auto;object-fit:contain;background:#FFF8F0}
+.modal-media img,.gallery-main-img{height:auto;max-height:65vh;object-fit:contain;background:#FFF8F0}
+.gallery-thumbs img{object-fit:contain;background:#FFF8F0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+button{cursor:pointer}
+
+/* ============ 顶部导航 ============ */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,248,238,.92);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(237,220,203,.8);
+}
+.nav-inner{
+  max-width:1140px;margin:auto;padding:12px 22px;
+  display:flex;align-items:center;gap:18px;
+}
+.brand{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.brand-mark{
+  width:36px;height:36px;border-radius:12px;
+  background:linear-gradient(145deg,var(--terra),var(--red));
+  color:#fff;display:grid;place-items:center;font-size:18px;
+  box-shadow:0 6px 14px rgba(178,58,50,.25);
+}
+.brand-name{font-family:var(--serif);font-size:17px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+.nav-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:8px 12px;border-radius:999px;font-size:13.5px;color:var(--ink-soft);
+  white-space:nowrap;transition:.2s;
+}
+.nav-links a:hover{background:var(--terra-soft);color:var(--terra-deep)}
+.nav-cta{
+  flex-shrink:0;background:var(--terra);color:#fff;border:none;
+  padding:9px 17px;border-radius:999px;font-size:13px;font-weight:700;
+  box-shadow:0 6px 14px rgba(196,101,62,.28);transition:.2s;
+}
+.nav-cta:hover{background:var(--terra-deep);transform:translateY(-1px)}
+
+/* ============ 通用区块 ============ */
+.wrap{max-width:1140px;margin:auto;padding:0 22px}
+section{scroll-margin-top:76px}
+.sec{padding:78px 0}
+.sec-head{text-align:center;margin-bottom:38px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;font-weight:800;letter-spacing:2px;color:var(--terra);
+  background:var(--terra-soft);padding:6px 15px;border-radius:999px;margin-bottom:14px;
+}
+.sec-title{font-family:var(--serif);font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:1px;line-height:1.35}
+.sec-sub{color:var(--ink-soft);font-size:14.5px;margin-top:10px}
+.divider{width:54px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--terra),var(--gold));margin:14px auto 0}
+
+/* ============ Banner ============ */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#FFF1DF 0%,#FFE6D2 45%,#F9D9C6 100%);
+  border-radius:0 0 42px 42px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:
+    radial-gradient(circle at 12% 18%,rgba(255,255,255,.9) 0 2px,transparent 2px),
+    radial-gradient(circle at 78% 12%,rgba(255,255,255,.8) 0 2px,transparent 2px),
+    radial-gradient(circle at 45% 8%,rgba(255,255,255,.7) 0 1.5px,transparent 1.5px),
+    radial-gradient(circle at 92% 40%,rgba(255,255,255,.7) 0 2px,transparent 2px),
+    radial-gradient(circle at 24% 62%,rgba(255,255,255,.6) 0 1.5px,transparent 1.5px);
+}
+.hero-inner{
+  position:relative;max-width:1140px;margin:auto;padding:64px 22px 72px;
+  display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;
+}
+.hero-copy{position:relative;z-index:2}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;color:var(--red);font-size:13px;font-weight:800;
+  padding:8px 16px;border-radius:999px;box-shadow:var(--shadow-sm);
+  border:1px solid rgba(178,58,50,.12);margin-bottom:22px;
+}
+.hero-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(178,58,50,.12)}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(38px,6.2vw,64px);line-height:1.18;
+  letter-spacing:2px;font-weight:900;color:#402B21;
+}
+.hero h1 em{font-style:normal;color:var(--terra);position:relative;white-space:nowrap}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:2px;height:9px;
+  background:rgba(215,166,75,.32);border-radius:6px;z-index:-1;
+}
+.hero-desc{font-size:16px;color:#6E5546;margin:20px 0 26px;max-width:480px}
+.hero-info{
+  margin-top:18px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.92);
+  border-radius:16px;padding:14px 16px;display:grid;gap:9px;box-shadow:var(--shadow-sm);max-width:490px;
+}
+.hero-info-row{font-size:13px;color:#6E5546;line-height:1.7;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.hero-info-row b{color:var(--terra-deep);font-weight:800;background:var(--terra-soft);padding:2px 9px;border-radius:999px;font-size:11.5px;white-space:nowrap}
+.hero-info-row.delivery b{background:var(--gold-soft);color:#8A621F}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  border:none;border-radius:999px;padding:13px 26px;font-size:14.5px;font-weight:800;
+  transition:.22s;text-decoration:none;
+}
+.btn-primary{background:linear-gradient(135deg,var(--terra),var(--red));color:#fff;box-shadow:0 10px 22px rgba(178,58,50,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(178,58,50,.34)}
+.btn-ghost{background:rgba(255,255,255,.82);color:var(--terra-deep);border:1px solid rgba(196,101,62,.28)}
+.btn-ghost:hover{background:#fff;transform:translateY(-2px)}
+.hero-meta{display:flex;align-items:center;gap:9px;margin-top:26px;font-size:13.5px;color:#7B6152}
+.hero-meta svg{flex-shrink:0;color:var(--terra)}
+
+.hero-visual{position:relative;z-index:1}
+.tree-frame{
+  position:relative;border-radius:30px;padding:11px;
+  background:rgba(255,255,255,.72);
+  box-shadow:0 26px 54px rgba(120,70,42,.22);
+  border:1px solid rgba(255,255,255,.9);
+  transform:rotate(1.2deg);
+}
+.tree-frame img{width:100%;border-radius:21px;object-fit:cover;object-position:center 30%;aspect-ratio:4/4.4}
+.tree-sticker{
+  position:absolute;left:-18px;bottom:26px;
+  background:var(--gold);color:#5B3B14;font-weight:900;font-size:13px;
+  padding:11px 15px;border-radius:14px;box-shadow:0 12px 24px rgba(120,70,42,.25);
+  transform:rotate(-5deg);border:2px solid #fff;line-height:1.4;
+}
+.tree-sticker span{display:block;font-size:10.5px;font-weight:700;opacity:.75;letter-spacing:.5px}
+.hero-spark{
+  position:absolute;right:-8px;top:-16px;font-size:34px;color:var(--gold);
+  filter:drop-shadow(0 4px 8px rgba(120,70,42,.2));
+}
+
+/* ============ 闲置分区 ============ */
+.idle-photo{
+  position:relative;border-radius:24px;overflow:hidden;margin-bottom:34px;height:210px;
+  box-shadow:var(--shadow);
+}
+.idle-photo img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.idle-photo::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(74,53,43,.78),rgba(74,53,43,.18) 70%);
+}
+.idle-photo-text{position:absolute;left:30px;top:50%;transform:translateY(-50%);z-index:2;color:#fff}
+.idle-photo-text strong{display:block;font-family:var(--serif);font-size:22px;letter-spacing:1px}
+.idle-photo-text span{font-size:13px;opacity:.9}
+
+.price-group{margin-bottom:28px}
+.price-group:last-child{margin-bottom:0}
+.group-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.price-tag{
+  display:inline-flex;align-items:baseline;gap:2px;
+  background:var(--terra);color:#fff;font-weight:900;
+  padding:7px 18px 7px 14px;border-radius:12px;
+  box-shadow:0 8px 18px rgba(196,101,62,.24);
+}
+.price-tag .num{font-size:22px;line-height:1}
+.price-tag .unit{font-size:12px;font-weight:700}
+.price-tag.t2{background:#B9783F;box-shadow:0 8px 18px rgba(185,120,63,.24)}
+.group-name{font-family:var(--serif);font-size:18px;font-weight:800}
+.group-note{font-size:12.5px;color:var(--ink-faint);margin-left:auto}
+
+.item-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.item-card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:18px;display:flex;align-items:center;gap:14px;
+  box-shadow:var(--shadow-sm);transition:.25s;
+}
+.item-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#E3C7AE}
+.item-ico{
+  width:50px;height:50px;flex-shrink:0;border-radius:14px;
+  background:var(--terra-soft);display:grid;place-items:center;font-size:24px;
+}
+.item-card:nth-child(3n+2) .item-ico{background:var(--gold-soft)}
+.item-card:nth-child(3n+3) .item-ico{background:#F6E8DF}
+.item-name{font-weight:800;font-size:14.5px;line-height:1.4}
+.item-desc{font-size:12px;color:var(--ink-soft);margin-top:2px}
+.item-price{margin-left:auto;font-weight:900;color:var(--terra);font-size:15px;white-space:nowrap}
+
+/* ============ 心愿清单 ============ */
+.wish-sec{background:linear-gradient(180deg,rgba(255,250,243,0),rgba(247,227,213,.42),rgba(255,250,243,0))}
+.wish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.wish-card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:22px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:12px;transition:.25s;position:relative;overflow:hidden;
+}
+.wish-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--terra),var(--gold));
+}
+.wish-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.wish-top{display:flex;align-items:flex-start;gap:13px}
+.wish-ico{
+  width:46px;height:46px;flex-shrink:0;border-radius:13px;
+  background:linear-gradient(145deg,#FBE6D5,#F7ECD9);
+  display:grid;place-items:center;font-size:22px;
+}
+.wish-title{font-family:var(--serif);font-size:17px;font-weight:800;line-height:1.35}
+.wish-badge{
+  display:inline-block;font-size:10.5px;font-weight:800;color:var(--terra-deep);
+  background:var(--terra-soft);padding:3px 9px;border-radius:999px;margin-top:5px;
+}
+.wish-price{
+  display:inline-block;margin-top:6px;background:var(--red);color:#fff;
+  font-size:14px;font-weight:900;padding:4px 13px;border-radius:999px;
+  box-shadow:0 6px 14px rgba(178,58,50,.22);
+}
+.wish-img{width:100%;height:150px;object-fit:cover;object-position:center 40%;border-radius:12px;margin-top:4px}
+.wish-detail{font-size:13px;color:var(--ink-soft);line-height:1.75;padding-left:59px}
+.wish-detail b{color:var(--terra-deep);font-weight:800}
+.wish-foot{margin-top:auto;padding-left:59px}
+.wish-btn{
+  border:1px solid var(--terra);background:#fff;color:var(--terra-deep);
+  padding:7px 15px;border-radius:999px;font-size:12.5px;font-weight:800;transition:.2s;
+}
+.wish-btn:hover{background:var(--terra);color:#fff}
+
+/* ============ 规则 ============ */
+.rule-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;max-width:900px;margin:auto}
+.rule-card{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:28px 26px;box-shadow:var(--shadow-sm);position:relative;
+}
+.rule-num{
+  width:38px;height:38px;border-radius:12px;background:var(--terra);color:#fff;
+  display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:18px;margin-bottom:14px;
+}
+.rule-card.alt .rule-num{background:var(--red)}
+.rule-title{font-family:var(--serif);font-size:19px;font-weight:800;margin-bottom:8px}
+.rule-text{font-size:14px;color:var(--ink-soft);line-height:1.8}
+.rule-text strong{color:var(--terra-deep)}
+.rule-or{display:grid;place-items:center;font-family:var(--serif);font-size:17px;font-weight:800;color:var(--ink-faint)}
+.rule-tip{
+  text-align:center;margin:22px auto 0;max-width:660px;font-size:13px;color:var(--ink-soft);
+  background:rgba(247,235,208,.6);border:1px dashed #E4CBA9;border-radius:14px;padding:12px 18px;
+}
+
+/* ============ 开放时间 ============ */
+.hours-card{
+  max-width:820px;margin:auto;border-radius:26px;overflow:hidden;
+  background:linear-gradient(135deg,#FFF3E3,#FBE2CB);
+  border:1px solid #EED3B7;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:24px;padding:30px 34px;
+}
+.hours-ico{
+  width:72px;height:72px;flex-shrink:0;border-radius:20px;background:#fff;
+  display:grid;place-items:center;color:var(--terra);box-shadow:var(--shadow-sm);
+}
+.hours-label{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--terra);margin-bottom:4px}
+.hours-main{font-family:var(--serif);font-size:clamp(20px,3.4vw,27px);font-weight:900;letter-spacing:.5px}
+.hours-main b{color:var(--red)}
+.hours-note{font-size:13px;color:var(--ink-soft);margin-top:6px}
+.hours-badge{
+  margin-left:auto;flex-shrink:0;background:var(--red);color:#fff;font-size:12px;font-weight:800;
+  padding:8px 15px;border-radius:999px;
+}
+
+/* ============ 预约表单 ============ */
+.book-sec{background:linear-gradient(180deg,rgba(247,227,213,0),rgba(247,227,213,.4))}
+.book-card{
+  max-width:760px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:26px;padding:34px;box-shadow:var(--shadow);
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:800;color:var(--ink)}
+.field label .req{color:var(--red);margin-left:2px}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;font-size:14px;color:var(--ink);background:#FFFCF8;
+  transition:.2s;outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--terra);background:#fff;box-shadow:0 0 0 3px rgba(196,101,62,.12);
+}
+.field textarea{resize:vertical;min-height:88px}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23806A5C' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.form-note{font-size:12px;color:var(--ink-faint);margin-top:16px;text-align:center}
+.form-submit{grid-column:1/-1;display:flex;justify-content:center;margin-top:4px}
+.form-submit .btn{width:100%;max-width:320px}
+
+.result{
+  display:none;margin-top:22px;border-radius:18px;padding:22px;
+  background:linear-gradient(135deg,#FFF3E3,#FBE6D3);border:1px solid #E9CFB3;
+}
+.result.show{display:block;animation:pop .35s ease}
+.result-head{display:flex;align-items:center;gap:9px;font-weight:900;color:var(--terra-deep);margin-bottom:12px}
+.result pre{
+  white-space:pre-wrap;word-break:break-word;font-family:var(--sans);font-size:13.5px;
+  line-height:1.8;color:var(--ink);background:rgba(255,255,255,.7);
+  border-radius:12px;padding:14px;margin-bottom:14px;
+}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-small{padding:9px 18px;font-size:13px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ============ 页脚 ============ */
+.footer{
+  background:#5C4031;color:#F6E3D0;padding:34px 22px;text-align:center;margin-top:20px;
+}
+.footer-title{font-family:var(--serif);font-size:18px;font-weight:800;letter-spacing:1px}
+.footer-sub{font-size:12.5px;opacity:.75;margin-top:8px}
+.footer-line{width:40px;height:2px;background:var(--gold);margin:14px auto;opacity:.8}
+
+/* ============ 可点击闲置卡片 & 预定状态 ============ */
+.item-card{cursor:pointer;outline:none;position:relative}
+.item-card:focus-visible{box-shadow:0 0 0 3px rgba(196,101,62,.32)}
+.reserve-flag{
+  position:absolute;top:9px;right:9px;display:none;
+  background:var(--red);color:#fff;font-size:10px;font-weight:800;
+  padding:3px 8px;border-radius:999px;z-index:2;
+}
+.is-reserved .reserve-flag{display:block}
+.item-card.is-reserved,.party-card.is-reserved{opacity:.82}
+
+/* ============ Party 衣物专区 ============ */
+.party-sec{margin-top:34px}
+.party-head{display:flex;align-items:center;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.party-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--gold),#E8BF72);color:#5B3B14;
+  font-weight:900;font-size:13px;padding:7px 15px;border-radius:12px;
+}
+.party-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.party-card{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);
+  cursor:pointer;outline:none;transition:.25s;
+}
+.party-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#E3C7AE}
+.party-card:focus-visible{box-shadow:0 0 0 3px rgba(196,101,62,.32)}
+.party-card img{width:100%;height:280px;object-fit:cover;object-position:center 22%}
+.party-card-info{padding:14px 17px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.party-card-name{font-family:var(--serif);font-size:16px;font-weight:800}
+.party-card-desc{font-size:12px;color:var(--ink-soft)}
+.party-card-price{margin-left:auto;font-weight:900;color:var(--terra);font-size:14px}
+.photo-note{margin:20px 0 12px;font-size:13px;color:var(--terra-deep);font-weight:800;background:var(--terra-soft);display:inline-block;padding:6px 14px;border-radius:999px}
+.book-photo-grid .party-card img{height:200px}
+
+/* ============ 闲置详情弹窗 ============ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  background:rgba(52,34,25,.55);backdrop-filter:blur(4px);padding:18px;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  position:relative;width:100%;max-width:460px;max-height:92vh;overflow-y:auto;
+  background:var(--card);border-radius:24px;box-shadow:0 30px 70px rgba(50,28,18,.35);
+  animation:pop .25s ease;
+}
+.modal-close{
+  position:absolute;right:13px;top:13px;z-index:2;width:34px;height:34px;border-radius:50%;
+  border:none;background:rgba(255,255,255,.92);color:var(--ink);font-size:21px;
+  display:grid;place-items:center;box-shadow:var(--shadow-sm);
+}
+.modal-media{
+  height:210px;border-radius:24px 24px 0 0;overflow:hidden;
+  background:linear-gradient(145deg,#FBE6D5,#F7ECD9);
+  display:grid;place-items:center;font-size:76px;
+}
+.modal-media img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.modal-media.has-gallery{display:block;height:auto;padding:10px 10px 8px;background:#FFF8F0}
+.modal-media .gallery-main-img{width:100%;height:250px;object-fit:cover;object-position:center 35%;border-radius:15px}
+.gallery-thumbs{display:flex;gap:7px;overflow-x:auto;margin-top:9px;padding-bottom:5px;scrollbar-width:thin}
+.gallery-thumbs img{width:54px;height:54px;flex-shrink:0;object-fit:cover;object-position:center 30%;border-radius:9px;border:2px solid transparent;cursor:pointer;transition:.18s;opacity:.72}
+.gallery-thumbs img:hover{opacity:1}
+.gallery-thumbs img.active{border-color:var(--terra);opacity:1}
+.gallery-count{font-size:11px;color:var(--ink-faint);text-align:center;margin-top:5px}
+.modal-body{padding:22px}
+.modal-title{font-family:var(--serif);font-size:22px;font-weight:900;line-height:1.35}
+.modal-price{
+  display:inline-block;margin-top:9px;background:var(--terra-soft);color:var(--terra-deep);
+  font-weight:900;padding:4px 13px;border-radius:999px;font-size:14px;
+}
+.modal-desc{margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.9;white-space:pre-wrap}
+.reserved-banner{
+  display:none;margin-top:16px;background:#FCE9E5;border:1px solid #F0C9C0;color:#9E332A;
+  border-radius:12px;padding:11px 13px;font-size:13px;font-weight:700;line-height:1.6;
+}
+.reserved-banner.show{display:block}
+.reserve-form{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reserve-form input{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;
+  font-size:13px;outline:none;background:#FFFCF8;color:var(--ink);
+}
+.reserve-form input:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(196,101,62,.12)}
+.reserve-form .btn{width:100%;margin-top:11px;padding:12px 18px;font-size:13.5px}
+.form-hint{font-size:11.5px;color:var(--ink-faint);margin-top:10px;text-align:center;line-height:1.6}
+.cancel-box{display:none;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.cancel-box.show{display:block}
+.cancel-box p{font-size:12.5px;color:var(--ink-soft);margin-bottom:9px;line-height:1.6}
+.cancel-row{display:flex;gap:8px;align-items:center}
+.cancel-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:13px;outline:none;background:#FFFCF8}
+.cancel-row input:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(196,101,62,.12)}
+.cancel-row .btn{flex-shrink:0;padding:10px 15px;font-size:12.5px;background:#fff;border:1px solid rgba(178,58,50,.35);color:var(--red);box-shadow:none}
+.cancel-row .btn:hover{background:#FCE9E5}
+
+/* ============ 动画 ============ */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 响应式 ============ */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:38px;padding:48px 22px 56px}
+  .hero-visual{max-width:460px;margin:auto;width:100%}
+  .tree-frame img{aspect-ratio:4/3.6;object-position:center 35%}
+  .item-grid{grid-template-columns:repeat(2,1fr)}
+  .rule-grid{grid-template-columns:1fr}
+  .rule-or{padding:2px 0}
+  .hours-badge{margin-left:0}
+  .hours-card{flex-wrap:wrap}
+}
+@media(max-width:600px){
+  .nav-inner{padding:10px 14px;gap:10px}
+  .brand-name{font-size:15px}
+  .nav-links{order:3;width:100%;margin-left:0;padding-bottom:2px}
+  .nav-links a{font-size:12.5px;padding:6px 10px}
+  .nav{flex-wrap:wrap}
+  .nav-cta{margin-left:auto;padding:7px 13px;font-size:12px}
+  .wrap,.hero-inner{padding-left:16px;padding-right:16px}
+  .sec{padding:56px 0}
+  .hero{border-radius:0 0 28px 28px}
+  .hero h1{letter-spacing:1px}
+  .hero-desc{font-size:14.5px}
+  .hero-buttons .btn{flex:1;min-width:132px;padding:12px 16px;font-size:13.5px}
+  .tree-sticker{left:-6px;bottom:16px;font-size:11.5px;padding:8px 11px}
+  .idle-photo{height:180px}
+  .idle-photo-text{left:20px}
+  .idle-photo-text strong{font-size:19px}
+  .item-grid{grid-template-columns:1fr}
+  .party-grid{grid-template-columns:1fr}
+  .party-card img{height:250px}
+  .form-row{grid-template-columns:1fr}
+  .group-note{display:none}
+  .wish-detail,.wish-foot{padding-left:0}
+  .wish-card::before{width:3px}
+  .rule-card{padding:24px 20px}
+  .hours-card{padding:24px 20px;gap:16px}
+  .hours-ico{width:56px;height:56px;border-radius:16px}
+  .book-card{padding:24px 18px}
+  .form-grid{grid-template-columns:1fr;gap:16px}
+  .form-submit{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <span class="brand-mark">🎄</span>
+      <span class="brand-name">清闲置换心愿</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#idle">闲置好物</a>
+      <a href="#wish">心愿清单</a>
+      <a href="#rules">置换规则</a>
+      <a href="#hours">开放时间</a>
+      <a href="#book">预约自提</a>
+    </nav>
+    <button class="nav-cta" onclick="document.getElementById('book').scrollIntoView()">预约自提</button>
+  </div>
+</header>
+
+<!-- 顶部 Banner -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-tag"><span class="dot"></span>圣诞限定 · 同城自提引流</div>
+      <h1>清闲置换<br><em>心愿</em></h1>
+      <div class="hero-info">
+        <div class="hero-info-row"><b>📍 自提地址</b><span>北区 3-602 自提</span></div>
+        <div class="hero-info-row"><b>🕑 自提时间</b><span>2026年12月20日（周日）15:00–17:30、19:00–20:00</span></div>
+        <div class="hero-info-row delivery"><b>🚚 送货上门</b><span>也可网上留言预定，付钱后我们送货上门，送货费 10 元/单</span></div>
+      </div>
+      <p class="hero-desc">把闲置交给需要的人，让清单里的心愿在圣诞季落地。闲置明码标价，心愿可按标价等价交换。</p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#idle">去看看闲置 →</a>
+        <a class="btn btn-ghost" href="#wish">认领一份心愿</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="tree-frame">
+        <img src="assets/christmas-tree.jpg" alt="家中1米5塑料圣诞树实景图，挂有金色球饰与星星纱幔" loading="eager">
+        <div class="tree-sticker">🎄 圣诞大甩卖</div>
+      </div>
+      <div class="hero-spark">✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- 闲置分区 -->
+<section class="sec" id="idle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">闲置好物</span>
+      <h2 class="sec-title">明码标价 · 上门自提</h2>
+      <p class="sec-sub">都是家里真实的闲置，明码标价 · 点开卡片看详情，可先预定</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="idle-photo reveal">
+      <img src="assets/books-cover.jpg" alt="家中整面书架的实景图，摆满闲置绘本与分级读物" loading="lazy">
+      <div class="idle-photo-text">
+        <strong>真实的闲置，看得见</strong>
+        <span>一整架旧书 · 绘本 · 分级阅读，周日来家里慢慢挑</span>
+      </div>
+    </div>
+
+    <div class="price-group reveal">
+      <div class="group-head">
+        <span class="eyebrow" style="margin:0">📚 轻松带走区</span>
+        <span class="group-name">图书专架 · 明码标价</span>
+        <span class="group-note">点开卡片看详情，可先预定</span>
+      </div>
+      <p class="photo-note">以下图书实拍逐件单独定价 · 点开看详情</p>
+      <div class="party-grid book-photo-grid">
+        <div class="party-card" data-id="book-01" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-01.jpg" alt="RAZ A-Z 分级阅读 L 级实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">RAZ A-Z 分级阅读 · L 级</span><span class="party-card-desc">全新 · 实拍见图</span><span class="party-card-price">50 元</span></div></div>
+        <div class="party-card" data-id="book-02" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-02.jpg" alt="神奇校车英文版正版11本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">神奇校车英文版正版 11 本</span><span class="party-card-desc">英文版 · 正版</span><span class="party-card-price">40 元</span></div></div>
+        <div class="party-card" data-id="book-03" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-03.jpg" alt="little critter 小怪物系列双语26本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">little critter 小怪物系列双语 26 本</span><span class="party-card-desc">双语 · 26 本</span><span class="party-card-price">30 元</span></div></div>
+        <div class="party-card" data-id="book-04" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-04.jpg" alt="mathstart 系列20本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">mathstart 系列 20 本</span><span class="party-card-desc">数学启蒙 · 20 本</span><span class="party-card-price">50 元</span></div></div>
+        <div class="party-card" data-id="book-05" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-05.jpg" alt="maisy 系列10本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">maisy 系列 10 本</span><span class="party-card-desc">小鼠波波 · 10 本</span><span class="party-card-price">20 元</span></div></div>
+        <div class="party-card" data-id="book-06" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-06.jpg" alt="神奇校车中文版桥梁书20本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">神奇校车中文版桥梁书 20 本</span><span class="party-card-desc">中文版 · 桥梁书</span><span class="party-card-price">60 元</span></div></div>
+        <div class="party-card" data-id="book-08" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-08.jpg" alt="大中华寻宝记20本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">大中华寻宝记 20 本</span><span class="party-card-desc">中文 · 20 本</span><span class="party-card-price">80 元</span></div></div>
+        <div class="party-card" data-id="book-09" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-09.jpg" alt="百科大揭秘8本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">百科大揭秘 8 本</span><span class="party-card-desc">科普 · 8 本</span><span class="party-card-price">20 元</span></div></div>
+        <div class="party-card" data-id="book-x01" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-x01.jpg" alt="培生儿童英语分级阅读 level1 实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">培生儿童英语分级阅读 level1（19-20 本）</span><span class="party-card-desc">英语分级 · 19-20 本</span><span class="party-card-price">20 元</span></div></div>
+        <div class="party-card" data-id="book-x02" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-x02.jpg" alt="十万个为什么6本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">十万个为什么（6 本）</span><span class="party-card-desc">科普 · 6 本</span><span class="party-card-price">18 元</span></div></div>
+        <div class="party-card" data-id="book-x03" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-x03.jpg" alt="百科大揭秘8本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">百科大揭秘（8 本）</span><span class="party-card-desc">科普 · 8 本</span><span class="party-card-price">30 元</span></div></div>
+        <div class="party-card" data-id="book-x04" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-x04.jpg" alt="四大名著4本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">四大名著（4 本）</span><span class="party-card-desc">幼儿园-2 年级适用</span><span class="party-card-price">20 元</span></div></div>
+        <div class="party-card" data-id="book-x05" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-x05.jpg" alt="小怪兽4本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">小怪兽（4 本）</span><span class="party-card-desc">绘本 · 4 本</span><span class="party-card-price">20 元</span></div></div>
+        <div class="party-card" data-id="book-x06" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-x06.jpg" alt="数学类图书实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">数学类图书</span><span class="party-card-desc">单本出售</span><span class="party-card-price">5 元/本</span></div></div>
+        <div class="party-card" data-id="book-x07" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-x07.jpg" alt="皮特猫英文版17本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">皮特猫英文版（17 本）</span><span class="party-card-desc">英文版 · 17 本</span><span class="party-card-price">50 元</span></div></div>
+        <div class="party-card" data-id="book-x08" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-x08.jpg" alt="粉红公主英文版16本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">粉红公主英文版（16 本）</span><span class="party-card-desc">英文版 · 16 本</span><span class="party-card-price">50 元</span></div></div>
+        <div class="party-card" data-id="book-y01" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y01.jpg" alt="小猪佩奇英文版实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">小猪佩奇英文版（约 40 本）</span><span class="party-card-desc">英文版 · 40 来本</span><span class="party-card-price">100 元</span></div></div>
+        <div class="party-card" data-id="book-y02" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y02.jpg" alt="冰雪奇缘中文6本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">冰雪奇缘（6 本中文）</span><span class="party-card-desc">中文 · 6 本</span><span class="party-card-price">20 元</span></div></div>
+        <div class="party-card" data-id="book-y03" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y03.jpg" alt="220 Sight Words 实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">220 Sight Words</span><span class="party-card-desc">高频词卡片</span><span class="party-card-price">20 元</span></div></div>
+        <div class="party-card" data-id="book-y04" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y04.jpg" alt="经典童话12本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">经典童话（12 本）</span><span class="party-card-desc">童话 · 12 本</span><span class="party-card-price">40 元</span></div></div>
+        <div class="party-card" data-id="book-y05" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y05.jpg" alt="冰雪奇缘中英双语4本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">冰雪奇缘中英双语（4 本）</span><span class="party-card-desc">双语 · 4 本</span><span class="party-card-price">20 元</span></div></div>
+        <div class="party-card" data-id="book-y06" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y06.jpg" alt="怪杰佐罗利12本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">怪杰佐罗利（12 本）</span><span class="party-card-desc">中文 · 12 本</span><span class="party-card-price">60 元</span></div></div>
+        <div class="party-card" data-id="book-y07" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y07.jpg" alt="深见春夫系列15本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">深见春夫系列（15 本）</span><span class="party-card-desc">绘本 · 15 本</span><span class="party-card-price">60 元</span></div></div>
+        <div class="party-card" data-id="book-y08" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y08.jpg" alt="鼠小弟10本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">鼠小弟（10 本）</span><span class="party-card-desc">绘本 · 10 本</span><span class="party-card-price">30 元</span></div></div>
+        <div class="party-card" data-id="book-y09" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y09.jpg" alt="中外名人传记19-20本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">中外名人传记（约 20 本）</span><span class="party-card-desc">传记 · 19-20 本</span><span class="party-card-price">40 元</span></div></div>
+        <div class="party-card" data-id="book-y10" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y10.jpg" alt="托马斯火车头睡前读物实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">托马斯火车头睡前读物</span><span class="party-card-desc">图上这么多</span><span class="party-card-price">20 元</span></div></div>
+        <div class="party-card" data-id="book-y11" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y11.jpg" alt="牛津树绘本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">牛津树</span><span class="party-card-desc">图上这么多 · 可单册</span><span class="party-card-price">5 元/册</span></div></div>
+        <div class="party-card" data-id="book-y12" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y12.jpg" alt="各类绘本实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">各类绘本</span><span class="party-card-desc">10-20 元/本 · 看着给</span><span class="party-card-price">看着给</span></div></div>
+        <div class="party-card" data-id="book-y13" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/book-y13.jpg" alt="英文类教材书实拍图" loading="lazy"><div class="party-card-info"><span class="party-card-name">英文类教材书</span><span class="party-card-desc">看着给</span><span class="party-card-price">看着给</span></div></div>
+      </div>
+    </div>
+
+    <div class="party-sec reveal">
+      <div class="party-head">
+        <span class="party-badge">✨ Party 衣物专区</span>
+        <span class="group-name">Party 裙装与新年服</span>
+        <span class="group-note">点开卡片看详情并预定</span>
+      </div>
+      <div class="party-grid">
+        <div class="party-card" data-id="party-princess" role="button" tabindex="0">
+          <span class="reserve-flag">已预定</span>
+          <img src="assets/party-princess-dress.jpg" alt="140码公主裙" loading="lazy">
+          <div class="party-card-info"><span class="party-card-name">公主裙</span><span class="party-card-desc">140 码</span><span class="party-card-price">30 元</span></div>
+        </div>
+        <div class="party-card" data-id="party-polo" role="button" tabindex="0">
+          <span class="reserve-flag">已预定</span>
+          <img src="assets/party-polo-suit.jpg" alt="polowalk学院风套装，150码" loading="lazy">
+          <div class="party-card-info"><span class="party-card-name">polowalk 学院风套装</span><span class="party-card-desc">150 码</span><span class="party-card-price">30 元</span></div>
+        </div>
+        <div class="party-card" data-id="party-mamian" role="button" tabindex="0">
+          <span class="reserve-flag">已预定</span>
+          <img src="assets/party-mamian-skirt.jpg" alt="马面裙140码" loading="lazy">
+          <div class="party-card-info"><span class="party-card-name">马面裙</span><span class="party-card-desc">140 码</span><span class="party-card-price">10 元</span></div>
+        </div>
+        <div class="party-card" data-id="party-balabala" role="button" tabindex="0">
+          <span class="reserve-flag">已预定</span>
+          <img src="assets/party-balabala.jpg" alt="巴拉巴拉130cm" loading="lazy">
+          <div class="party-card-info"><span class="party-card-name">巴拉巴拉</span><span class="party-card-desc">130 cm</span><span class="party-card-price">20 元</span></div>
+        </div>
+        <div class="party-card" data-id="party-newyear" role="button" tabindex="0">
+          <span class="reserve-flag">已预定</span>
+          <img src="assets/party-newyear.jpg" alt="拜年服130码" loading="lazy">
+          <div class="party-card-info"><span class="party-card-name">拜年服</span><span class="party-card-desc">130 码</span><span class="party-card-price">20 元</span></div>
+        </div>
+        <div class="party-card" data-id="sneaker" role="button" tabindex="0">
+          <span class="reserve-flag">已预定</span>
+          <img src="assets/shoes-colorful.jpg" alt="35码耐克毛毛虫，全新" loading="lazy">
+          <div class="party-card-info"><span class="party-card-name">耐克毛毛虫</span><span class="party-card-desc">35 码 · 全新</span><span class="party-card-price">50 元</span></div>
+        </div>
+        <div class="party-card" data-id="skates" role="button" tabindex="0">
+          <span class="reserve-flag">已预定</span>
+          <img src="assets/roller-skates-pink.jpg" alt="轮滑鞋护具头盔整套，大小可调节" loading="lazy">
+          <div class="party-card-info"><span class="party-card-name">轮滑鞋护具头盔整套</span><span class="party-card-desc">大小可调节 · 幼儿园中班至小学2年级</span><span class="party-card-price">10 元</span></div>
+        </div>
+        <div class="party-card" data-id="raincoat" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/raincoat.jpg" alt="儿童雨衣" loading="lazy"><div class="party-card-info"><span class="party-card-name">雨衣</span><span class="party-card-desc">2-4 年级</span><span class="party-card-price">5 元/件</span></div></div>
+        <div class="party-card" data-id="helmet3c" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/helmet.jpg" alt="3C头盔" loading="lazy"><div class="party-card-info"><span class="party-card-name">3C头盔</span><span class="party-card-desc">儿童头盔</span><span class="party-card-price">5 元/件</span></div></div>
+        <div class="party-card" data-id="misc-give" role="button" tabindex="0"><span class="reserve-flag">已预定</span><img src="assets/misc-01.png" alt="商量着给混合闲置" loading="lazy"><div class="party-card-info"><span class="party-card-name">商量着给：0-10元不等</span><span class="party-card-desc">混合闲置 · 点开查看全部图片</span><span class="party-card-price">0-10 元</span></div></div>
+      </div>
+    </div>
+
+    <div class="party-sec reveal">
+      <div class="party-head">
+        <span class="party-badge">🪑 家具专区</span>
+        <span class="group-name">大件自提 · 实拍可点开</span>
+        <span class="group-note">体积较大，建议预约后上门看</span>
+      </div>
+      <div class="party-grid">
+        <div class="party-card" data-id="caterpillar" role="button" tabindex="0">
+          <span class="reserve-flag">已预定</span>
+          <img src="assets/caterpillar-sofa.jpg" alt="粉色毛毛虫沙发，占地100cm×90cm，高80cm" loading="lazy">
+          <div class="party-card-info"><span class="party-card-name">毛毛虫沙发</span><span class="party-card-desc">100×90cm · 高 80cm</span><span class="party-card-price">20 元</span></div>
+        </div>
+        <div class="party-card" data-id="shelf8" role="button" tabindex="0">
+          <span class="reserve-flag">已预定</span>
+          <img src="assets/ikea-shelf.jpg" alt="宜家8格格子柜实拍图" loading="lazy">
+          <div class="party-card-info"><span class="party-card-name">宜家格子柜（8 格）</span><span class="party-card-desc">木质 · 8 格</span><span class="party-card-price">10 元</span></div>
+        </div>
+        <div class="party-card" data-id="shelf4" role="button" tabindex="0">
+          <span class="reserve-flag">已预定</span>
+          <img src="assets/ikea-shelf.jpg" alt="宜家4格格子柜实拍图" loading="lazy">
+          <div class="party-card-info"><span class="party-card-name">宜家格子柜（4 格）</span><span class="party-card-desc">木质 · 4 格</span><span class="party-card-price">5 元</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 心愿清单 -->
+<section class="sec wish-sec" id="wish">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">心愿清单</span>
+      <h2 class="sec-title">等价交换，心愿可达</h2>
+      <p class="sec-sub">心愿物品均标注价格，需<strong>等价</strong>交换：捐出等价值的闲置，即可换走对应心愿</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="wish-grid">
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🦎</span>
+          <div><div class="wish-title">公豹纹守宫</div><span class="wish-badge">活体 · 优先</span><br><span class="wish-price">等价 200 元</span></div>
+        </div>
+        <div class="wish-detail">8～12 个月大，离发情期还有 2～4 个月；体长（不含尾）达 8～9 厘米。需用等价值 200 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="公豹纹守宫（等价200元）">我想用等价闲置交换 →</button></div>
+      </div>
+
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🐟</span>
+          <div><div class="wish-title">20 多条小型鱼</div><span class="wish-badge">活体</span><br><span class="wish-price">等价 50 元</span></div>
+        </div>
+        <div class="wish-detail">体长约 1～2 厘米的小型鱼，20 多条。需用等价值 50 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="20多条小型鱼（等价50元）">我想用等价闲置交换 →</button></div>
+      </div>
+
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🌡️</span>
+          <div><div class="wish-title">迷你精准温控温度计</div><span class="wish-badge">守宫用</span><br><span class="wish-price">等价 10 元</span></div>
+        </div>
+        <div class="wish-detail">守宫饲养专用，迷你款、读数精准。需用等价值 10 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="迷你精准温控温度计（等价10元）">我想用等价闲置交换 →</button></div>
+      </div>
+
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🧶</span>
+          <div><div class="wish-title">中粗牛奶棉</div><span class="wish-badge">钩织用</span><br><span class="wish-price">等价 50 元</span></div>
+        </div>
+        <img class="wish-img" src="assets/milk-cotton.jpg" alt="中粗牛奶棉毛线，5 卷不同颜色" loading="lazy">
+        <div class="wish-detail">5 卷不同颜色，中粗牛奶棉线，用于钩织。需用等价值 50 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="中粗牛奶棉（5卷不同颜色，等价50元）">我想用等价闲置交换 →</button></div>
+      </div>
+
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🥥</span>
+          <div><div class="wish-title">椰土</div><span class="wish-badge">垫材 · 椰砖亦可</span><br><span class="wish-price">等价 10 元</span></div>
+        </div>
+        <div class="wish-detail">椰土 2 块，每块约 650g，椰砖亦可。需用等价值 10 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="椰土（2块约650g/块，等价10元）">我想用等价闲置交换 →</button></div>
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🧧</span>
+          <div><div class="wish-title">购书红包 · 01</div><span class="wish-badge">图书心愿</span><br><span class="wish-price">等价 100 元</span></div>
+        </div>
+        <div class="wish-detail">用于购买图书，需用等价值 100 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="购书红包01（等价100元）">我想用等价闲置交换 →</button></div>
+      </div>
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🧧</span>
+          <div><div class="wish-title">购书红包 · 02</div><span class="wish-badge">图书心愿</span><br><span class="wish-price">等价 100 元</span></div>
+        </div>
+        <div class="wish-detail">用于购买图书，需用等价值 100 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="购书红包02（等价100元）">我想用等价闲置交换 →</button></div>
+      </div>
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🧧</span>
+          <div><div class="wish-title">购书红包 · 03</div><span class="wish-badge">图书心愿</span><br><span class="wish-price">等价 100 元</span></div>
+        </div>
+        <div class="wish-detail">用于购买图书，需用等价值 100 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="购书红包03（等价100元）">我想用等价闲置交换 →</button></div>
+      </div>
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🧧</span>
+          <div><div class="wish-title">购书红包 · 04</div><span class="wish-badge">图书心愿</span><br><span class="wish-price">等价 100 元</span></div>
+        </div>
+        <div class="wish-detail">用于购买图书，需用等价值 100 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="购书红包04（等价100元）">我想用等价闲置交换 →</button></div>
+      </div>
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🧧</span>
+          <div><div class="wish-title">购书红包 · 05</div><span class="wish-badge">图书心愿</span><br><span class="wish-price">等价 100 元</span></div>
+        </div>
+        <div class="wish-detail">用于购买图书，需用等价值 100 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="购书红包05（等价100元）">我想用等价闲置交换 →</button></div>
+      </div>
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🧧</span>
+          <div><div class="wish-title">购书红包 · 06</div><span class="wish-badge">图书心愿</span><br><span class="wish-price">等价 100 元</span></div>
+        </div>
+        <div class="wish-detail">用于购买图书，需用等价值 100 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="购书红包06（等价100元）">我想用等价闲置交换 →</button></div>
+      </div>
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🧧</span>
+          <div><div class="wish-title">购书红包 · 07</div><span class="wish-badge">图书心愿</span><br><span class="wish-price">等价 100 元</span></div>
+        </div>
+        <div class="wish-detail">用于购买图书，需用等价值 100 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="购书红包07（等价100元）">我想用等价闲置交换 →</button></div>
+      </div>
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🧧</span>
+          <div><div class="wish-title">购书红包 · 08</div><span class="wish-badge">图书心愿</span><br><span class="wish-price">等价 100 元</span></div>
+        </div>
+        <div class="wish-detail">用于购买图书，需用等价值 100 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="购书红包08（等价100元）">我想用等价闲置交换 →</button></div>
+      </div>
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🧧</span>
+          <div><div class="wish-title">购书红包 · 09</div><span class="wish-badge">图书心愿</span><br><span class="wish-price">等价 100 元</span></div>
+        </div>
+        <div class="wish-detail">用于购买图书，需用等价值 100 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="购书红包09（等价100元）">我想用等价闲置交换 →</button></div>
+      </div>
+      <div class="wish-card reveal">
+        <div class="wish-top">
+          <span class="wish-ico">🧧</span>
+          <div><div class="wish-title">购书红包 · 10</div><span class="wish-badge">图书心愿</span><br><span class="wish-price">等价 100 元</span></div>
+        </div>
+        <div class="wish-detail">用于购买图书，需用等价值 100 元的闲置交换。</div>
+        <div class="wish-foot"><button class="wish-btn" data-wish="购书红包10（等价100元）">我想用等价闲置交换 →</button></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 置换规则 -->
+<section class="sec" id="rules">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">置换规则</span>
+      <h2 class="sec-title">两种方式，随你选</h2>
+      <p class="sec-sub">上门挑一件闲置付款带走；或按心愿标价，用等价值闲置等价交换</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="rule-grid reveal">
+      <div class="rule-card">
+        <div class="rule-num">1</div>
+        <div class="rule-title">直接付钱带走</div>
+        <div class="rule-text">上门挑中一件闲置，<strong>当场付钱</strong>即可带走。每件明码标价，清清爽爽。</div>
+      </div>
+      <div class="rule-or">或</div>
+      <div class="rule-card alt">
+        <div class="rule-num">2</div>
+        <div class="rule-title">等价交换带走</div>
+        <div class="rule-text">心愿清单内每项均已<strong>标注价格</strong>，需提供<strong>等价值</strong>的闲置进行交换，价格相当才成立。</div>
+      </div>
+    </div>
+    <p class="rule-tip reveal">🎁 小提示：看中的闲置可以点开卡片先预定，预定成功后别人也能看到；可到北区 3-602 自提，也可网上留言、付款后送货上门（10 元/单）。</p>
+  </div>
+</section>
+
+<!-- 开放时间 -->
+<section class="sec" id="hours" style="padding-top:20px">
+  <div class="wrap">
+    <div class="hours-card reveal">
+      <div class="hours-ico">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><circle cx="12" cy="15.5" r="2.2"/></svg>
+      </div>
+      <div>
+        <div class="hours-label">自提时间</div>
+        <div class="hours-main">2026年12月20日（周日）<b>15:00 – 17:30、19:00 – 20:00</b></div>
+        <div class="hours-note">北区 3-602 自提 · 也可网上预定，付钱后送货上门（10 元/单）</div>
+      </div>
+      <span class="hours-badge">圣诞大甩卖</span>
+    </div>
+  </div>
+</section>
+
+<!-- 预约表单 -->
+<section class="sec book-sec" id="book">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">自提 / 送货预定</span>
+      <h2 class="sec-title">留言预定，自提或送货</h2>
+      <p class="sec-sub">可到北区 3-602 自提，也可网上留言、付款后送货上门（10 元/单）</p>
+      <div class="divider"></div>
+    </div>
+
+    <form class="book-card reveal" id="bookForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="fName">你的称呼<span class="req">*</span></label>
+          <input id="fName" name="name" type="text" placeholder="怎么称呼你" required>
+        </div>
+        <div class="field">
+          <label for="fPhone">联系电话<span class="req">*</span></label>
+          <input id="fPhone" name="phone" type="tel" inputmode="tel" placeholder="方便联系的手机号" required>
+        </div>
+        <div class="field">
+          <label for="fDate">到访日期</label>
+          <input id="fDate" name="date" type="date">
+        </div>
+        <div class="field">
+          <label for="fTime">到访时段</label>
+          <select id="fTime" name="time">
+            <option value="">请选择时段</option>
+            <option>15:00 – 16:00</option>
+            <option>16:00 – 17:00</option>
+            <option>17:00 – 17:30</option>
+            <option>19:00 – 20:00</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="fMode">取货方式</label>
+          <select id="fMode" name="mode">
+            <option>到店自提（北区 3-602）</option>
+            <option>送货上门（付款后配送，10 元/单）</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="fWant">想要的闲置 / 想实现的心愿</label>
+          <input id="fWant" name="want" type="text" placeholder="例如：Reading A-Z 分级读物，或：公豹纹守宫">
+        </div>
+        <div class="field full">
+          <label for="fNote">备注（选填）</label>
+          <textarea id="fNote" name="note" placeholder="其他想说明的，比如同行人数、是否需要帮忙挑选"></textarea>
+        </div>
+        <div class="form-submit">
+          <button class="btn btn-primary" type="submit">生成预约信息 →</button>
+        </div>
+      </div>
+      <p class="form-note">本页为静态预定，不会自动发送；提交后请复制信息发给主人确认。自提地址：北区 3-602 · 送货上门 10 元/单。</p>
+
+      <div class="result" id="result" role="status" aria-live="polite">
+        <div class="result-head">✅ 预约信息已生成</div>
+        <pre id="resultText"></pre>
+        <div class="result-actions">
+          <button class="btn btn-primary btn-small" type="button" id="copyBtn">复制预约信息</button>
+          <button class="btn btn-ghost btn-small" type="button" id="editBtn">修改信息</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 闲置详情弹窗 -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭详情">×</button>
+    <div class="modal-media" id="modalMedia">📘</div>
+    <div class="modal-body">
+      <div class="modal-title" id="modalTitle"></div>
+      <span class="modal-price" id="modalPrice"></span>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="reserved-banner" id="reservedBanner"></div>
+      <div class="cancel-box" id="cancelBox">
+        <p>填预定时的电话即可取消，取消后别人可以重新预定。</p>
+        <div class="cancel-row">
+          <input id="cancelPhone" type="tel" inputmode="tel" placeholder="填写预定时的电话" maxlength="20" aria-label="取消预定电话">
+          <button class="btn" id="cancelBtn" type="button">取消预定</button>
+        </div>
+      </div>
+      <div class="reserve-form" id="reserveForm">
+        <div class="form-row">
+          <input id="rName" type="text" placeholder="你的称呼" maxlength="20" aria-label="预定人称呼">
+          <input id="rPhone" type="tel" inputmode="tel" placeholder="联系电话" maxlength="20" aria-label="预定人电话">
+        </div>
+        <button class="btn btn-primary" id="reserveBtn" type="button">确认预定这件 →</button>
+        <p class="form-hint">每人限预定一件；成功后别人也能看到，电话仅主人可见</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="footer-title">清闲置换心愿 · 圣诞自提</div>
+  <div class="footer-line"></div>
+  <div class="footer-sub">北区 3-602 自提 · 2026年12月20日（周日）15:00–17:30、19:00–20:00 · 也可预定送货上门（10 元/单）🎄</div>
+</footer>
+
+<script>
+(function(){
+  // ---- 闲置物品详情（说明文字在这里修改）----
+  var NL = String.fromCharCode(10);
+  var ITEMS = {
+    'book-01':{name:'RAZ A-Z 分级阅读 · L 级',price:'50 元',ico:'📖',img:'assets/book-01.jpg',desc:['RAZ A-Z 分级阅读，L 级。','全新，实拍如图。'].join(NL+NL)},
+    'book-02':{name:'神奇校车英文版正版 11 本',price:'40 元',ico:'📖',img:'assets/book-02.jpg',desc:['神奇校车英文版，正版 11 本。','实拍如图。'].join(NL+NL)},
+    'book-03':{name:'little critter 小怪物系列双语 26 本',price:'30 元',ico:'📖',img:'assets/book-03.jpg',desc:['little critter 小怪物系列，双语 26 本。','实拍如图。'].join(NL+NL)},
+    'book-04':{name:'mathstart 系列 20 本',price:'50 元',ico:'📖',img:'assets/book-04.jpg',desc:['mathstart 数学启蒙系列，20 本。','实拍如图。'].join(NL+NL)},
+    'book-05':{name:'maisy 系列 10 本',price:'20 元',ico:'📖',img:'assets/book-05.jpg',desc:['maisy 小鼠波波系列，10 本。','实拍如图。'].join(NL+NL)},
+    'book-06':{name:'神奇校车中文版桥梁书 20 本',price:'60 元',ico:'📖',img:'assets/book-06.jpg',desc:['神奇校车中文版桥梁书，20 本。','实拍如图。'].join(NL+NL)},
+    'book-08':{name:'大中华寻宝记 20 本',price:'80 元',ico:'📖',img:'assets/book-08.jpg',desc:['大中华寻宝记，20 本。','实拍如图。'].join(NL+NL)},
+    'book-09':{name:'百科大揭秘 8 本',price:'20 元',ico:'📖',img:'assets/book-09.jpg',desc:['百科大揭秘，8 本。','实拍如图。'].join(NL+NL)},
+    'book-x01':{name:'培生儿童英语分级阅读 level1（19-20 本）',price:'20 元',ico:'📖',img:'assets/book-x01.jpg',desc:['培生儿童英语分级阅读 level1，19-20 本。','实拍如图。'].join(NL+NL)},
+    'book-x02':{name:'十万个为什么（6 本）',price:'18 元',ico:'📖',img:'assets/book-x02.jpg',desc:['十万个为什么，6 本。','实拍如图。'].join(NL+NL)},
+    'book-x03':{name:'百科大揭秘（8 本）',price:'30 元',ico:'📖',img:'assets/book-x03.jpg',desc:['百科大揭秘，8 本。','实拍如图。'].join(NL+NL)},
+    'book-x04':{name:'四大名著（4 本）',price:'20 元',ico:'📖',img:'assets/book-x04.jpg',desc:['四大名著，4 本，适合幼儿园至 2 年级。','实拍如图，右侧四本。'].join(NL+NL)},
+    'book-x05':{name:'小怪兽（4 本）',price:'20 元',ico:'📖',img:'assets/book-x05.jpg',desc:['小怪兽系列，4 本。','实拍如图。'].join(NL+NL)},
+    'book-x06':{name:'数学类图书',price:'5 元/本',ico:'📖',img:'assets/book-x06.jpg',desc:['数学类图书，5 元一本，可单本挑选。','实拍如图。'].join(NL+NL)},
+    'book-x07':{name:'皮特猫英文版（17 本）',price:'50 元',ico:'📖',img:'assets/book-x07.jpg',desc:['皮特猫英文版，17 本。','实拍如图。'].join(NL+NL)},
+    'book-x08':{name:'粉红公主英文版（16 本）',price:'50 元',ico:'📖',img:'assets/book-x08.jpg',desc:['粉红公主英文版，16 本。','实拍如图。'].join(NL+NL)},
+    'book-y01':{name:'小猪佩奇英文版（约 40 本）',price:'100 元',ico:'📖',img:'assets/book-y01.jpg',desc:['小猪佩奇英文版，40 来本。','实拍如图。'].join(NL+NL)},
+    'book-y02':{name:'冰雪奇缘（6 本中文）',price:'20 元',ico:'📖',img:'assets/book-y02.jpg',desc:['冰雪奇缘，6 本中文。','实拍如图。'].join(NL+NL)},
+    'book-y03':{name:'220 Sight Words',price:'20 元',ico:'📖',img:'assets/book-y03.jpg',desc:['220 Sight Words 高频词卡片。','实拍如图。'].join(NL+NL)},
+    'book-y04':{name:'经典童话（12 本）',price:'40 元',ico:'📖',img:'assets/book-y04.jpg',desc:['经典童话，12 本。','实拍如图。'].join(NL+NL)},
+    'book-y05':{name:'冰雪奇缘中英双语（4 本）',price:'20 元',ico:'📖',img:'assets/book-y05.jpg',desc:['冰雪奇缘中英双语，4 本。','实拍如图。'].join(NL+NL)},
+    'book-y06':{name:'怪杰佐罗利（12 本）',price:'60 元',ico:'📖',img:'assets/book-y06.jpg',desc:['怪杰佐罗利，12 本。','实拍如图。'].join(NL+NL)},
+    'book-y07':{name:'深见春夫系列（15 本）',price:'60 元',ico:'📖',img:'assets/book-y07.jpg',desc:['深见春夫系列，15 本。','实拍如图。'].join(NL+NL)},
+    'book-y08':{name:'鼠小弟（10 本）',price:'30 元',ico:'📖',img:'assets/book-y08.jpg',desc:['鼠小弟，10 本。','实拍如图。'].join(NL+NL)},
+    'book-y09':{name:'中外名人传记（约 20 本）',price:'40 元',ico:'📖',img:'assets/book-y09.jpg',desc:['中外名人传记，19-20 本。','实拍如图。'].join(NL+NL)},
+    'book-y10':{name:'托马斯火车头睡前读物',price:'20 元',ico:'📖',img:'assets/book-y10.jpg',desc:['托马斯火车头睡前读物，图上这么多。','实拍如图。'].join(NL+NL)},
+    'book-y11':{name:'牛津树',price:'5 元/册',ico:'📖',img:'assets/book-y11.jpg',desc:['牛津树，图上这么多，5 元一册。','实拍如图。'].join(NL+NL)},
+    'book-y12':{name:'各类绘本',price:'看着给',ico:'📖',img:'assets/book-y12.jpg',desc:['各类绘本，10-20 元/本，价格看着给。','实拍如图。'].join(NL+NL)},
+    'book-y13':{name:'英文类教材书',price:'看着给',ico:'📖',img:'assets/book-y13.jpg',desc:['英文类教材书，价格看着给。','实拍如图。'].join(NL+NL)},
+    'party-princess':{name:'公主裙',price:'30 元',ico:'👗',img:'assets/party-princess-dress.jpg',desc:['公主裙，140 码。','实拍如图。'].join(NL+NL)},
+    'party-polo':{name:'polowalk 学院风套装',price:'30 元',ico:'🧥',img:'assets/party-polo-suit.jpg',desc:['polowalk 学院风套装，150 码。','实拍如图。'].join(NL+NL)},
+    'party-mamian':{name:'马面裙',price:'10 元',ico:'👘',img:'assets/party-mamian-skirt.jpg',desc:['马面裙，140 码。','实拍如图。'].join(NL+NL)},
+    'party-balabala':{name:'巴拉巴拉',price:'20 元',ico:'👚',img:'assets/party-balabala.jpg',desc:['巴拉巴拉，130 cm。','实拍如图。'].join(NL+NL)},
+    'party-newyear':{name:'拜年服',price:'20 元',ico:'🧧',img:'assets/party-newyear.jpg',desc:['拜年服，130 码。','实拍如图。'].join(NL+NL)},
+    sneaker:{name:'耐克毛毛虫',price:'50 元',ico:'👟',img:'assets/shoes-colorful.jpg',desc:['35 码耐克毛毛虫，全新。','实拍如图。'].join(NL+NL)},
+    skates:{name:'轮滑鞋护具头盔整套',price:'10 元',ico:'🛼',img:'assets/roller-skates-pink.jpg',desc:['轮滑鞋、护具、头盔整套，大小可以调节。','幼儿园中班至小学2年级可用。'].join(NL+NL)},
+    raincoat:{name:'雨衣',price:'5 元/件',ico:'🌧️',img:'assets/raincoat.jpg',desc:['儿童雨衣，2-4 年级。','实拍如图。'].join(NL+NL)},
+    'misc-give':{name:'商量着给：0-10元不等',price:'0-10 元',ico:'🧸',img:'assets/misc-01.png',images:['assets/misc-01.png','assets/misc-02.jpg','assets/misc-03.jpg','assets/misc-04.jpg','assets/misc-05.jpg','assets/misc-06.jpg','assets/misc-07.jpg'],desc:['书包、文具、玩具、发饰、轨道、拼装玩具等混合闲置。','价格可以和主人商量，0-10 元不等。'].join(NL+NL)},
+    helmet3c:{name:'3C头盔',price:'5 元/件',ico:'🪖',img:'assets/helmet.jpg',desc:['儿童 3C 头盔。','实拍如图。'].join(NL+NL)},
+    caterpillar:{name:'毛毛虫沙发',price:'20 元',ico:'🛋️',img:'assets/caterpillar-sofa.jpg',desc:['粉色毛毛虫沙发，占地 100cm × 90cm，高 80cm。','实拍如图，需上门自提。'].join(NL+NL)},
+    shelf8:{name:'宜家格子柜（8 格）',price:'10 元',ico:'🗄️',img:'assets/ikea-shelf.jpg',desc:['宜家木质格子柜，8 格款。','实拍如图，需上门自提。'].join(NL+NL)},
+    shelf4:{name:'宜家格子柜（4 格）',price:'5 元',ico:'🗄️',img:'assets/ikea-shelf.jpg',desc:['宜家木质格子柜，4 格款。','实拍如图，需上门自提。'].join(NL+NL)}
+  };
+
+  // ---- 滚动进入动画
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // 心愿按钮 -> 填入表单意向并跳转
+  document.querySelectorAll('.wish-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.getElementById('fWant').value = '我想实现：' + btn.dataset.wish;
+      document.getElementById('book').scrollIntoView({behavior:'smooth'});
+      setTimeout(function(){ document.getElementById('fName').focus({preventScroll:true}); }, 600);
+    });
+  });
+
+  // 日期默认活动当天
+  var dateInput = document.getElementById('fDate');
+  dateInput.value = '2026-12-20';
+
+  var form = document.getElementById('bookForm');
+  var result = document.getElementById('result');
+  var resultText = document.getElementById('resultText');
+
+  function buildText(){
+    var v = function(id){ return document.getElementById(id).value.trim(); };
+    var lines = [
+      '【清闲置换心愿 · 自提预约】',
+      '称呼：' + v('fName'),
+      '电话：' + v('fPhone'),
+      '到访日期：' + (v('fDate') || '待定'),
+      '到访时段：' + (v('fTime') || '待定'),
+      '取货方式：' + v('fMode'),
+      '想要的闲置/心愿：' + (v('fWant') || '到场再挑'),
+      '备注：' + (v('fNote') || '无')
+    ];
+    return lines.join('\n');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    if (!name || !phone) {
+      alert('请填写称呼和联系电话');
+      (!name ? document.getElementById('fName') : document.getElementById('fPhone')).focus();
+      return;
+    }
+    if (!/^[\d+\-\s()]{6,20}$/.test(phone)) {
+      alert('电话格式看起来不太对，请检查一下');
+      document.getElementById('fPhone').focus();
+      return;
+    }
+    resultText.textContent = buildText();
+    result.classList.add('show');
+    try { localStorage.setItem('wish-booking', buildText()); } catch(err){}
+    setTimeout(function(){ result.scrollIntoView({behavior:'smooth',block:'nearest'}); }, 80);
+  });
+
+  document.getElementById('editBtn').addEventListener('click', function(){
+    result.classList.remove('show');
+    document.getElementById('fName').focus();
+    document.getElementById('book').scrollIntoView({behavior:'smooth'});
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = buildText();
+    var btn = this;
+    function done(){
+      btn.textContent = '已复制 ✓';
+      setTimeout(function(){ btn.textContent = '复制预约信息'; }, 2200);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(err){ alert('复制失败，请手动选择文本复制'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // ---- 预定状态（共享存储，失败回退本地）----
+  var API = '/api/reservations';
+  var LS_KEY = 'wish-reservations';
+  var reservations = [];
+  var mode = 'remote';
+  var currentId = null;
+
+  var overlay = document.getElementById('modalOverlay');
+  var modalMedia = document.getElementById('modalMedia');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalPrice = document.getElementById('modalPrice');
+  var modalDesc = document.getElementById('modalDesc');
+  var reservedBanner = document.getElementById('reservedBanner');
+  var cancelBox = document.getElementById('cancelBox');
+  var cancelPhone = document.getElementById('cancelPhone');
+  var cancelBtn = document.getElementById('cancelBtn');
+  var reserveForm = document.getElementById('reserveForm');
+  var rName = document.getElementById('rName');
+  var rPhone = document.getElementById('rPhone');
+  var reserveBtn = document.getElementById('reserveBtn');
+
+  function fmtTime(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return (d.getMonth()+1) + '月' + d.getDate() + '日';
+  }
+  function maskName(n){
+    if (!n) return '某位访客';
+    return n.length > 1 ? n.charAt(0) + '*' : n;
+  }
+  function findRes(id){
+    for (var i=0;i<reservations.length;i++) if (reservations[i].itemId===id) return reservations[i];
+    return null;
+  }
+  function findResByPhone(phone){
+    for (var i=0;i<reservations.length;i++) if (reservations[i].phone===phone) return reservations[i];
+    return null;
+  }
+  function renderFlags(){
+    document.querySelectorAll('[data-id]').forEach(function(card){
+      card.classList.toggle('is-reserved', !!findRes(card.dataset.id));
+    });
+  }
+  function loadReservations(){
+    if (location.protocol === 'file:') {
+      mode = 'local';
+      try { reservations = JSON.parse(localStorage.getItem(LS_KEY)||'[]')||[]; } catch(e){ reservations=[]; }
+      renderFlags();
+      return;
+    }
+    return fetch(API,{cache:'no-store'}).then(function(r){
+      if (!r.ok) throw new Error('api unavailable');
+      return r.json();
+    }).then(function(data){
+      if (Array.isArray(data)) { reservations = data; mode = 'remote'; }
+      renderFlags();
+    }).catch(function(){
+      mode = 'local';
+      try { reservations = JSON.parse(localStorage.getItem(LS_KEY)||'[]')||[]; } catch(e){ reservations=[]; }
+      renderFlags();
+    });
+  }
+
+  function openModal(id){
+    var it = ITEMS[id];
+    if (!it) return;
+    currentId = id;
+    modalMedia.classList.remove('has-gallery');
+    if (it.images && it.images.length) {
+      modalMedia.classList.add('has-gallery');
+      modalMedia.innerHTML =
+        '<img class="gallery-main-img" id="galleryMain" src="' + it.images[0] + '" alt="' + it.name + '">' +
+        '<div class="gallery-thumbs">' + it.images.map(function(src,i){
+          return '<img src="' + src + '" data-i="' + i + '" alt="实拍图 ' + (i+1) + '"' + (i===0?' class="active"':'') + '>';
+        }).join('') + '</div>' +
+        '<div class="gallery-count" id="galleryCount">1 / ' + it.images.length + ' · 点击小图切换</div>';
+      modalMedia.querySelectorAll('.gallery-thumbs img').forEach(function(t){
+        t.addEventListener('click', function(){
+          var main = document.getElementById('galleryMain');
+          main.src = it.images[Number(t.dataset.i)];
+          modalMedia.querySelectorAll('.gallery-thumbs img').forEach(function(x){ x.classList.remove('active'); });
+          t.classList.add('active');
+          document.getElementById('galleryCount').textContent = (Number(t.dataset.i)+1) + ' / ' + it.images.length + ' · 点击小图切换';
+        });
+      });
+    } else if (it.img) {
+      modalMedia.innerHTML = '<img src="' + it.img + '" alt="' + it.name + '">';
+    } else {
+      modalMedia.textContent = it.ico;
+    }
+    modalTitle.textContent = it.name;
+    modalPrice.textContent = it.price;
+    modalDesc.textContent = it.desc;
+
+    var r = findRes(id);
+    if (r) {
+      reservedBanner.textContent = '✅ 这件已被 ' + maskName(r.name) + ' 预定（' + fmtTime(r.time) + '），到访前建议先联系主人确认';
+      reservedBanner.classList.add('show');
+      cancelPhone.value = '';
+      cancelBox.classList.add('show');
+      reserveForm.style.display = 'none';
+    } else {
+      reservedBanner.classList.remove('show');
+      cancelBox.classList.remove('show');
+      reserveForm.style.display = '';
+    }
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    currentId = null;
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+  document.querySelectorAll('[data-id]').forEach(function(card){
+    card.addEventListener('click', function(){ openModal(card.dataset.id); });
+    card.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card.dataset.id); }
+    });
+  });
+
+  reserveBtn.addEventListener('click', function(){
+    if (!currentId) return;
+    var name = rName.value.trim();
+    var phone = rPhone.value.trim();
+    if (!name || !phone) { alert('请填写称呼和联系电话'); (!name ? rName : rPhone).focus(); return; }
+    if (!/^[\d+\-\s()]{6,20}$/.test(phone)) { alert('电话格式看起来不太对，请检查一下'); rPhone.focus(); return; }
+    if (findRes(currentId)) { alert('这件已经被预定了'); return; }
+    var mine = findResByPhone(phone);
+    if (mine) {
+      var mineName = ITEMS[mine.itemId] ? ITEMS[mine.itemId].name : '一件闲置';
+      alert('你已经预定过「' + mineName + '」了，每人限一件；如需更换请先取消。');
+      return;
+    }
+
+    var id = currentId;
+    var payload = {itemId:id, name:name, phone:phone, time:new Date().toISOString()};
+    reserveBtn.disabled = true;
+    reserveBtn.textContent = '提交中…';
+
+    function finish(ok, msg){
+      reserveBtn.disabled = false;
+      reserveBtn.textContent = '确认预定这件 →';
+      if (!ok) { alert(msg || '预定失败，请稍后再试'); return; }
+      reservations.push(payload);
+      renderFlags();
+      rName.value = ''; rPhone.value = '';
+      reservedBanner.textContent = '✅ 预定成功！这件已被 ' + maskName(name) + ' 预定（' + fmtTime(payload.time) + '），别人也能看到啦';
+      reservedBanner.classList.add('show');
+      cancelPhone.value = '';
+      cancelBox.classList.add('show');
+      reserveForm.style.display = 'none';
+    }
+
+    if (mode === 'remote') {
+      fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)})
+        .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+        .then(function(x){ finish(x.ok, x.d && x.d.error); })
+        .catch(function(){ finish(false, '网络异常，预定未成功'); });
+    } else {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(reservations.concat([payload])));
+        finish(true);
+      } catch(e) { finish(false, '本地存储失败'); }
+    }
+  });
+
+  cancelBtn.addEventListener('click', function(){
+    if (!currentId) return;
+    var phone = cancelPhone.value.trim();
+    if (!phone) { alert('请填写预定时的电话'); cancelPhone.focus(); return; }
+    var r = findRes(currentId);
+    if (!r) { alert('这件没有被预定'); return; }
+    if (r.phone !== phone) { alert('电话和预定时的不一致，请检查一下'); return; }
+
+    var id = currentId;
+    cancelBtn.disabled = true;
+    cancelBtn.textContent = '取消中…';
+    function done(ok, msg){
+      cancelBtn.disabled = false;
+      cancelBtn.textContent = '取消预定';
+      if (!ok) { alert(msg || '取消失败，请稍后再试'); return; }
+      reservations = reservations.filter(function(x){ return !(x.itemId===id && x.phone===phone); });
+      renderFlags();
+      reservedBanner.classList.remove('show');
+      cancelBox.classList.remove('show');
+      reserveForm.style.display = '';
+      alert('已取消预定，别人可以重新预定了');
+    }
+    if (mode === 'remote') {
+      fetch(API + '?itemId=' + encodeURIComponent(id) + '&phone=' + encodeURIComponent(phone), {method:'DELETE'})
+        .then(function(resp){ return resp.json().then(function(d){ return {ok:resp.ok, d:d}; }); })
+        .then(function(x){ done(x.ok, x.d && x.d.error); })
+        .catch(function(){ done(false, '网络异常，取消失败'); });
+    } else {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(reservations.filter(function(x){ return !(x.itemId===id && x.phone===phone); })));
+        done(true);
+      } catch(e) { done(false, '本地存储失败'); }
+    }
+  });
+
+  loadReservations();
+})();
+</script>
+</body>
+</html>

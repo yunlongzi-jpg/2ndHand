@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>预定管理 · 清闲置换心愿</title>
+<style>
+:root{
+  --cream:#FFF6EC;--card:#FFFFFF;--ink:#4A352B;--soft:#806A5C;
+  --terra:#C4653E;--terra-deep:#A44F2C;--red:#B23A32;--gold:#D7A64B;
+  --line:#EDDCCB;--shadow:0 14px 36px rgba(134,80,45,.10);
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.7;padding:28px 16px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(600px 400px at 15% 0%,rgba(247,214,181,.5),transparent 70%),
+             radial-gradient(500px 400px at 90% 90%,rgba(245,205,190,.4),transparent 70%)}
+.box{max-width:820px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:24px;padding:30px;box-shadow:var(--shadow)}
+h1{font-family:var(--serif);font-size:24px;letter-spacing:1px;margin-bottom:6px}
+.sub{font-size:13px;color:var(--soft);margin-bottom:22px}
+.label{font-size:12px;font-weight:800;color:var(--terra);letter-spacing:2px;margin-bottom:6px}
+input{border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:14px;
+  background:#FFFCF8;outline:none;color:var(--ink)}
+input:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(196,101,62,.12)}
+button{border:none;border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:800;cursor:pointer;transition:.2s}
+.btn-main{background:linear-gradient(135deg,var(--terra),var(--red));color:#fff;box-shadow:0 8px 18px rgba(178,58,50,.24)}
+.btn-main:hover{transform:translateY(-1px)}
+.btn-line{background:#fff;color:var(--terra-deep);border:1px solid rgba(196,101,62,.32)}
+.btn-line:hover{background:var(--terra-soft)}
+.btn-danger{background:#fff;color:var(--red);border:1px solid rgba(178,58,50,.32)}
+.btn-danger:hover{background:#FCE9E5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#loginInput{width:100%;max-width:260px}
+#dashboard{display:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.count{margin-right:auto;font-size:13px;color:var(--soft)}
+.count b{color:var(--red);font-size:18px}
+.list{display:flex;flex-direction:column;gap:12px}
+.item{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#FFFCF8;
+  display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.item-main{flex:1;min-width:180px}
+.item-name{font-family:var(--serif);font-size:17px;font-weight:800}
+.item-meta{font-size:13px;color:var(--soft);margin-top:5px;line-height:1.8}
+.item-meta b{color:var(--ink)}
+.badge{display:inline-block;background:var(--terra-soft);color:var(--terra-deep);
+  font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.empty{text-align:center;color:var(--soft);font-size:14px;padding:36px 10px;border:1px dashed var(--line);border-radius:16px}
+.tip{margin-top:18px;font-size:12px;color:var(--soft);line-height:1.8;text-align:center}
+@media(max-width:600px){body{padding:16px 12px}.box{padding:22px 16px}.item{padding:14px}}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="label">清闲置换心愿</div>
+  <h1>预定管理</h1>
+  <p class="sub">仅主人使用 · 查看全部预定、取消、清空</p>
+
+  <div id="login">
+    <div class="row">
+      <input id="loginInput" type="password" inputmode="numeric" placeholder="输入管理密码" aria-label="管理密码">
+      <button class="btn-main" id="loginBtn" type="button">进入</button>
+    </div>
+    <p class="tip">管理密码已设置，如需修改请编辑本文件中的 CODE。</p>
+  </div>
+
+  <div id="dashboard">
+    <div class="toolbar">
+      <span class="count">当前预定 <b id="count">0</b> 件</span>
+      <button class="btn-line" id="refreshBtn" type="button">刷新</button>
+      <button class="btn-danger" id="clearBtn" type="button">清空全部</button>
+    </div>
+    <div class="list" id="list"></div>
+    <p class="tip">页面每 20 秒自动刷新；取消预定需访客在卡片里输入预定电话，也可在这里直接移除。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 改成你自己的管理密码
+  var CODE = '0408';
+
+  var NAMES = {
+    'party-princess':'公主裙', 'party-polo':'polowalk 学院风套装', 'party-mamian':'马面裙',
+    'party-balabala':'巴拉巴拉', 'party-newyear':'拜年服',
+    sneaker:'耐克毛毛虫', skates:'轮滑鞋护具头盔整套',
+    raincoat:'雨衣', helmet3c:'3C头盔', 'misc-give':'商量着给：0-10元不等',
+    caterpillar:'毛毛虫沙发', shelf8:'宜家格子柜（8 格）', shelf4:'宜家格子柜（4 格）',
+    'book-01':'RAZ A-Z 分级阅读 · L 级', 'book-02':'神奇校车英文版正版 11 本',
+    'book-03':'little critter 小怪物系列双语 26 本', 'book-04':'mathstart 系列 20 本',
+    'book-05':'maisy 系列 10 本', 'book-06':'神奇校车中文版桥梁书 20 本',
+    'book-08':'大中华寻宝记 20 本', 'book-09':'百科大揭秘 8 本',
+    'book-x01':'培生儿童英语分级阅读 level1（19-20 本）', 'book-x02':'十万个为什么（6 本）',
+    'book-x03':'百科大揭秘（8 本）', 'book-x04':'四大名著（4 本）', 'book-x05':'小怪兽（4 本）',
+    'book-x06':'数学类图书', 'book-x07':'皮特猫英文版（17 本）', 'book-x08':'粉红公主英文版（16 本）',
+    'book-y01':'小猪佩奇英文版（约 40 本）', 'book-y02':'冰雪奇缘（6 本中文）', 'book-y03':'220 Sight Words',
+    'book-y04':'经典童话（12 本）', 'book-y05':'冰雪奇缘中英双语（4 本）', 'book-y06':'怪杰佐罗利（12 本）',
+    'book-y07':'深见春夫系列（15 本）', 'book-y08':'鼠小弟（10 本）', 'book-y09':'中外名人传记（约 20 本）',
+    'book-y10':'托马斯火车头睡前读物', 'book-y11':'牛津树', 'book-y12':'各类绘本', 'book-y13':'英文类教材书'
+  };
+  var API = '/api/reservations';
+  var login = document.getElementById('login');
+  var dashboard = document.getElementById('dashboard');
+  var list = document.getElementById('list');
+  var count = document.getElementById('count');
+
+  function fmt(t){
+    var d = new Date(t);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') +
+           ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
+  function render(data){
+    count.textContent = data.length;
+    if (!data.length) {
+      list.innerHTML = '<div class="empty">暂无预定 🎄</div>';
+      return;
+    }
+    list.innerHTML = data.map(function(r){
+      return '<div class="item">' +
+        '<div class="item-main">' +
+          '<span class="badge">' + (NAMES[r.itemId] || r.itemId) + '</span>' +
+          '<div class="item-name">' + (NAMES[r.itemId] || '闲置物品') + '</div>' +
+          '<div class="item-meta">预定人：<b>' + r.name + '</b>　电话：<b>' + r.phone + '</b><br>时间：' + fmt(r.time) + '</div>' +
+        '</div>' +
+        '<button class="btn-danger" data-phone="' + r.phone + '" data-id="' + r.itemId + '">移除</button>' +
+      '</div>';
+    }).join('');
+    list.querySelectorAll('button[data-phone]').forEach(function(b){
+      b.addEventListener('click', function(){
+        if (!confirm('确定移除这条预定吗？')) return;
+        fetch(API + '?itemId=' + encodeURIComponent(b.dataset.id) + '&phone=' + encodeURIComponent(b.dataset.phone), {method:'DELETE'})
+          .then(function(r){ return r.json(); })
+          .then(function(){ load(); })
+          .catch(function(){ alert('网络异常，移除失败'); });
+      });
+    });
+  }
+  function load(){
+    fetch(API, {cache:'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error(); return r.json(); })
+      .then(render)
+      .catch(function(){
+        list.innerHTML = '<div class="empty">读取失败，请通过 node server.js 打开本页面（不要直接双击 HTML）。</div>';
+      });
+  }
+  document.getElementById('loginBtn').addEventListener('click', function(){
+    if (document.getElementById('loginInput').value === CODE) {
+      login.style.display = 'none';
+      dashboard.style.display = 'block';
+      load();
+      setInterval(load, 20000);
+    } else { alert('密码不对'); }
+  });
+  document.getElementById('refreshBtn').addEventListener('click', load);
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    if (!confirm('⚠️ 确定清空全部预定吗？此操作不可恢复。')) return;
+    fetch(API + '?all=1', {method:'DELETE'})
+      .then(function(r){ return r.json(); })
+      .then(function(){ load(); })
+      .catch(function(){ alert('网络异常，清空失败'); });
+  });
+})();
+</script>
+</body>
+</html>
